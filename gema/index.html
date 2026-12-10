@@ -195,6 +195,26 @@ footer a:hover{color:var(--accent)}
 .legal{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
 @media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
 </style>
+<!-- Medición: Google tag (mismo que mdigital.net.ar, Site Kit) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GT-WV8F9T6Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'GT-WV8F9T6Q');
+</script>
+<!-- Medición: Píxel de Meta de M DIGITAL (853577400952645) -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '853577400952645');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {content_name: 'GEMA landing', content_category: 'SaaS', value: 50000, currency: 'ARS'});
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=853577400952645&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -510,5 +530,40 @@ footer a:hover{color:var(--accent)}
 })();
 </script>
 
+<script>
+/* Medición de clics de la landing de GEMA.
+   - Clic hacia gemagestion.online con texto de prueba/alta -> intención de alta.
+   - Clic en "Iniciar sesión" -> usuario existente (no cuenta como alta).
+   - Clic en WhatsApp -> contacto.
+   - Los parámetros UTM / fbclid de la visita se pasan a gemagestion.online
+     para poder atribuir el alta cuando la app tenga medición propia. */
+(function () {
+  var qs = window.location.search;
+  function track(metaEvent, isStandard, gaEvent, params) {
+    try { if (window.fbq) fbq(isStandard ? 'track' : 'trackCustom', metaEvent, params || {}); } catch (e) {}
+    try { if (window.gtag) gtag('event', gaEvent, params || {}); } catch (e) {}
+  }
+  document.querySelectorAll('a[href^="https://gemagestion.online"]').forEach(function (a) {
+    if (qs && a.href.indexOf('?') === -1) a.href = a.href.replace(/\/?$/, '/') + qs;
+  });
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var text = (a.textContent || '').trim();
+    if (href.indexOf('https://gemagestion.online') === 0) {
+      if (/iniciar sesi/i.test(text)) {
+        track('ClicLogin', false, 'clic_login', {ubicacion: text});
+      } else if (href === 'https://gemagestion.online' || /prueba|gratis|crear|empezar/i.test(text)) {
+        track('ClicPruebaGratis', false, 'clic_prueba_gratis', {ubicacion: text});
+      }
+    } else if (href.indexOf('wa.me/') !== -1) {
+      track('Contact', true, 'clic_whatsapp', {ubicacion: text});
+    } else if (href === '#precios') {
+      track('VerPrecios', false, 'ver_precios', {ubicacion: text});
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
