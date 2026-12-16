@@ -539,6 +539,7 @@ footer a:hover{color:var(--accent)}
    - Clic hacia gemagestion.online con texto de prueba/alta -> intención de alta.
    - Clic en "Iniciar sesión" -> usuario existente (no cuenta como alta).
    - Clic en WhatsApp -> contacto.
+   - Clic en "Suscribirme con tarjeta" (dLocal Go) -> InitiateCheckout.
    - Los parámetros UTM / fbclid de la visita se pasan a gemagestion.online
      para poder atribuir el alta cuando la app tenga medición propia. */
 (function () {
@@ -561,6 +562,8 @@ footer a:hover{color:var(--accent)}
       } else if (href === 'https://gemagestion.online' || /prueba|gratis|crear|empezar/i.test(text)) {
         track('ClicPruebaGratis', false, 'clic_prueba_gratis', {ubicacion: text});
       }
+    } else if (href.indexOf('dlocalgo.com') !== -1) {
+      track('InitiateCheckout', true, 'begin_checkout', {ubicacion: text, value: 50000, currency: 'ARS'});
     } else if (href.indexOf('wa.me/') !== -1) {
       track('Contact', true, 'clic_whatsapp', {ubicacion: text});
     } else if (href === '#precios') {
