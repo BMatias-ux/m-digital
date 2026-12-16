@@ -194,7 +194,46 @@ footer a{display:block;text-decoration:none;color:var(--ink-2);margin-bottom:.35
 footer a:hover{color:var(--accent)}
 .legal{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
 @media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+/* Sección GEMA + Tiendanube */
+.tn{background:var(--navy);color:#fff}
+.tn .eyebrow{color:#93B4FF}.tn .lead{color:var(--navy-ink)}
+.tn-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.tn-hook{display:inline-flex;align-items:baseline;gap:.6rem;background:var(--amber);color:#1F1300;border-radius:14px;padding:.7rem 1rem;font-family:var(--display);font-weight:800}
+.tn-hook b{font-size:1.9rem;line-height:1}.tn-hook span{font-size:.95rem}
+.tn ul{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.tn li{display:flex;gap:.6rem;color:#E2E8F0}.tn li::before{content:"✓";color:#93B4FF;font-weight:800}
+.tn-flow{background:var(--navy-2);border:1px solid #2B3A55;border-radius:18px;padding:1.5rem;display:grid;gap:.9rem}
+.tn-node{background:#0B1220;border:1px solid #2B3A55;border-radius:12px;padding:.85rem 1rem;display:grid;gap:.15rem}
+.tn-node b{font-family:var(--display)}.tn-node small{color:var(--navy-ink);font-size:.85rem}
+.tn-node.gema{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.tn-arrow{text-align:center;color:#93B4FF;font-family:var(--mono);font-size:.8rem}
+.tn-ghost{background:transparent!important;color:#fff!important;border-color:#3B4A66!important}
+.tn-badge{justify-self:start;display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid #3B4A66;border-radius:999px;padding:.25rem .7rem;color:#CBD5E1}
+.tn-combo{margin-top:2.5rem;border-top:1px solid #2B3A55;padding-top:2rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+.tn-combo p{margin:0;color:var(--navy-ink);max-width:40rem}.tn-combo b{color:#fff}
+@media (max-width:900px){.tn-grid{grid-template-columns:1fr}}
 </style>
+<!-- Medición: Google tag (mismo que mdigital.net.ar, Site Kit) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GT-WV8F9T6Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'GT-WV8F9T6Q');
+</script>
+<!-- Medición: Píxel de Meta de M DIGITAL (853577400952645) -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '853577400952645');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {content_name: 'GEMA landing', content_category: 'SaaS', value: 50000, currency: 'ARS'});
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=853577400952645&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -207,6 +246,7 @@ footer a:hover{color:var(--accent)}
     </a>
     <nav class="nav-links" aria-label="Secciones">
       <a href="#multiplataforma">PC, web y celular</a>
+      <a href="#tiendanube">Tiendanube</a>
       <a href="#stock">Mucho stock</a>
       <a href="#pantallas">El sistema</a>
       <a href="#precios">Precios</a>
@@ -261,6 +301,41 @@ footer a:hover{color:var(--accent)}
     <div><b>Soporte en Salta</b><span>Te ayudamos por WhatsApp</span></div>
   </div>
 </div>
+
+<section class="tn" id="tiendanube">
+  <div class="wrap">
+    <div class="tn-grid">
+      <div style="display:grid;gap:1.1rem">
+        <span class="eyebrow">GEMA + Tiendanube</span>
+        <h2 style="color:#fff">Vendés en el local y en tu Tiendanube. El stock es uno solo.</h2>
+        <p class="lead">Conectás tu tienda con un clic. Cada venta del mostrador actualiza el stock y el precio de tu tienda online, y cada pedido de Tiendanube entra a GEMA como venta. No volvés a vender online algo que ya no tenés.</p>
+        <div><span class="tn-hook"><b>$0</b><span>de puesta en marcha si tenés Tiendanube y conectás GEMA</span></span></div>
+        <ul>
+          <li>No cargás el stock dos veces: GEMA lo manda a la tienda, con talles y colores.</li>
+          <li>Los pedidos de la tienda se registran solos como ventas. Si se cancelan, el stock vuelve.</li>
+          <li>Los productos que tenés en GEMA y no en la tienda se crean con un clic, ocultos hasta que les sumes fotos.</li>
+          <li>Ves en un solo lugar lo que vendiste en el local y lo que vendiste online.</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://gemagestion.online" target="_blank" rel="noopener">Probar 7 días gratis</a>
+          <a class="btn btn-ghost tn-ghost" href="https://www.tiendanube.com/apps/21069/authorize" target="_blank" rel="noopener">Instalar desde Tiendanube</a>
+        </div>
+        <span class="tn-badge">M Digital · Partner Silver de Tiendanube</span>
+      </div>
+      <div class="tn-flow" aria-label="Cómo se sincroniza">
+        <div class="tn-node"><b>Mostrador del local</b><small>Vendés con el TPV de GEMA, con lector de códigos</small></div>
+        <div class="tn-arrow">↓ el stock baja al instante</div>
+        <div class="tn-node gema"><b>GEMA</b><small>Un solo stock, una sola lista de precios, una sola caja</small></div>
+        <div class="tn-arrow">↕ stock y precio a la tienda · pedidos a GEMA</div>
+        <div class="tn-node"><b>Tu Tiendanube</b><small>Muestra el stock real y manda cada pedido a GEMA</small></div>
+      </div>
+    </div>
+    <div class="tn-combo">
+      <p><b>¿Todavía no tenés tienda online?</b> Abrí tu Tiendanube con M Digital y sumá GEMA desde el primer día, también con puesta en marcha $0.</p>
+      <a class="btn btn-primary" href="https://wa.me/5493876320201?text=Hola%2C%20quiero%20abrir%20mi%20Tiendanube%20con%20GEMA" target="_blank" rel="noopener">Quiero el combo Tiendanube + GEMA</a>
+    </div>
+  </div>
+</section>
 
 <section id="stock">
   <div class="wrap split">
@@ -433,7 +508,7 @@ footer a:hover{color:var(--accent)}
       <div class="side">
         <div class="box"><b>Plan trimestral</b><span><span class="num">10 %</span> de descuento pagando 3 meses juntos</span></div>
         <div class="box"><b>Plan anual</b><span><span class="num">20 %</span> de descuento pagando el año</span></div>
-        <div class="box"><b>Puesta en marcha (opcional)</b><span>Carga inicial de productos, clientes y configuración a cargo de M Digital: <span class="num">$180.000</span> por única vez</span></div>
+        <div class="box"><b>Puesta en marcha (opcional)</b><span>Carga inicial de productos, clientes y configuración a cargo de M Digital: <span class="num">$180.000</span> por única vez. <b style="color:#fff">$0 si tenés Tiendanube y conectás GEMA.</b></span></div>
         <div class="box"><b>Acompañamiento personalizado</b><span>Desarrollo a medida y uso diario del sistema con tu propio subdominio (gestion.tucomercio.com). Lo cotizamos según tu caso.</span></div>
       </div>
     </div>
@@ -452,6 +527,7 @@ footer a:hover{color:var(--accent)}
       <details><summary>¿Cuántos usuarios puedo tener?</summary><p class="a">El plan incluye 3 usuarios, y los tres pueden trabajar al mismo tiempo desde distintos dispositivos con roles diferentes: administrador, vendedor y almacenista. Si necesitás más, escribinos y lo vemos.</p></details>
       <details><summary>¿Sirve para mi rubro?</summary><p class="a">Ferreterías, corralones, casas de repuestos, distribuidoras, tiendas de ropa y calzado, almacenes y artículos de limpieza. Si vendés productos y necesitás controlar stock, ventas y caja, te sirve. Al crear la cuenta elegís tu rubro y el sistema se preconfigura.</p></details>
       <details><summary>¿Emite factura electrónica?</summary><p class="a">Todavía no. La integración con ARCA para facturar desde GEMA está en desarrollo. Mientras tanto, cada venta queda registrada con su comprobante interno.</p></details>
+      <details><summary>¿Se conecta con mi Tiendanube?</summary><p class="a">Sí. Conectás la tienda con un clic y GEMA vincula tus productos por código (el código en GEMA tiene que ser igual al SKU en Tiendanube; GEMA te muestra cuáles no coinciden). Desde ahí, el stock y el precio de GEMA se copian a la tienda y cada pedido de Tiendanube entra a GEMA como venta. Fotos, descripciones y promociones se siguen manejando desde Tiendanube. Si tenés Tiendanube, la puesta en marcha es $0.</p></details>
       <details><summary>¿Puedo cobrar con Mercado Pago?</summary><p class="a">Sí. Vinculás la cuenta de Mercado Pago de tu comercio y cobrás con QR desde el TPV; el pago se acredita en tu cuenta y la venta se marca como pagada.</p></details>
       <details><summary>¿Puedo cancelar cuando quiera?</summary><p class="a">Sí, sin trámites. El plan sigue activo hasta el final del período que ya pagaste y tus datos quedan disponibles para exportar.</p></details>
       <details><summary>¿Mis datos están seguros?</summary><p class="a">Están en la nube de Google (Firebase) con respaldo automático diario y conexión cifrada. Ni un robo, ni un formateo, ni una PC quemada te hacen perder la información del negocio.</p></details>
@@ -468,7 +544,7 @@ footer a:hover{color:var(--accent)}
       <a class="btn btn-primary" href="https://gemagestion.online" target="_blank" rel="noopener">Crear mi cuenta</a>
       <a class="btn btn-ghost" href="https://wa.me/5493876320201" target="_blank" rel="noopener">Hablar por WhatsApp</a>
     </div>
-    <div class="wa"><span id="wa-num">+54 9 387 406-0702</span><button class="copy" id="copy-btn" type="button">Copiar número</button></div>
+    <div class="wa"><span id="wa-num">+54 9 387 632-0201</span><button class="copy" id="copy-btn" type="button">Copiar número</button></div>
   </div>
 </section>
 </main>
@@ -514,5 +590,47 @@ footer a:hover{color:var(--accent)}
 })();
 </script>
 
+<script>
+/* Medición de clics de la landing de GEMA.
+   - Clic hacia gemagestion.online con texto de prueba/alta -> intención de alta.
+   - Clic en "Iniciar sesión" -> usuario existente (no cuenta como alta).
+   - Clic en WhatsApp -> contacto.
+   - Clic en "Suscribirme con tarjeta" (dLocal Go) -> InitiateCheckout.
+   - Los parámetros UTM / fbclid de la visita se pasan a gemagestion.online
+     para poder atribuir el alta cuando la app tenga medición propia. */
+(function () {
+  var qs = window.location.search;
+  function track(metaEvent, isStandard, gaEvent, params) {
+    try { if (window.fbq) fbq(isStandard ? 'track' : 'trackCustom', metaEvent, params || {}); } catch (e) {}
+    try { if (window.gtag) gtag('event', gaEvent, params || {}); } catch (e) {}
+  }
+  document.querySelectorAll('a[href^="https://gemagestion.online"]').forEach(function (a) {
+    if (qs && a.href.indexOf('?') === -1) a.href = a.href.replace(/\/?$/, '/') + qs;
+  });
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var text = (a.textContent || '').trim();
+    if (href.indexOf('https://gemagestion.online') === 0) {
+      if (/iniciar sesi/i.test(text)) {
+        track('ClicLogin', false, 'clic_login', {ubicacion: text});
+      } else if (href === 'https://gemagestion.online' || /prueba|gratis|crear|empezar/i.test(text)) {
+        track('ClicPruebaGratis', false, 'clic_prueba_gratis', {ubicacion: text});
+      }
+    } else if (href.indexOf('dlocalgo.com') !== -1) {
+      track('InitiateCheckout', true, 'begin_checkout', {ubicacion: text, value: 50000, currency: 'ARS'});
+    } else if (href.indexOf('tiendanube.com/apps/') !== -1) {
+      // Instalar la app desde Tiendanube (sección GEMA + Tiendanube)
+      track('ClicInstalarTiendanube', false, 'clic_instalar_tiendanube', {ubicacion: text});
+    } else if (href.indexOf('wa.me/') !== -1) {
+      // Incluye el botón del combo "Tiendanube + GEMA" (ubicacion = texto del botón)
+      track('Contact', true, 'clic_whatsapp', {ubicacion: text});
+    } else if (href === '#precios') {
+      track('VerPrecios', false, 'ver_precios', {ubicacion: text});
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
